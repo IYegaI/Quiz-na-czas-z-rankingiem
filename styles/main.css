@@ -47,7 +47,7 @@
     transform: scale(1.05);
 }
 
-.Container img {
+#Container img {
     margin-top: 2%;
     width: 20%;
 }

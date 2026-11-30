@@ -4,17 +4,21 @@
 
 #Container {
     display: grid;
-    grid-template-columns: 100%;
+    grid-template-columns: 33%, 34%, 33%;
     justify-items: center;
     align-items: center;
+    gap: 30px;
     grid-template-areas: 
-    "displayDraw"
-    "footer";
+    "my-card1 my-card2 my-card3"
+    "footer footer footer";
 }
 
 body {
-    background-image: url(../img/backgroundLosujProjekt.jpg);
+    background-image: url(../img/Tajemniczy-quiz.png);
     background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 a p {
@@ -22,50 +26,19 @@ a p {
     font-family: "Luckiest Guy";
 }
 
-.my-button {
-    grid-area: startButton;
-    margin-top: 5%;
-    color: #0062ff;
-    background-color: #ffffff;
-    border-color: #0062ff;
-    font-family: "Black Ops One";
-    font-size: 50px;
-    width: 20%;
+.my-card_1 {
+    grid-area: my-card1;
+    margin-top: 45%;
 }
 
-.my-button:hover {
-    background-color: transparent;
-    color: #0062ff;
-    background-color: #ffffff;
-    border-color: #0062ff;
-    transform: scale(1.05);
+.my-card_2 {
+    grid-area: my-card2;
+    margin-top: 45%;
 }
 
-
-#displayDraw {
-    grid-area: displayDraw;
-    width: 100%;
-    margin-top: 30%;
-    padding: 5% 0 15% 0;
-    background-color: rgb(0, 98, 255, 0.8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#displayDrawResult {
-    width: 20%;
-    text-align: center;
-    margin: 0 45% 0 45%;
-    background-color: #ffffff;
-    border: 5px solid #0062ff;
-    border: 2px solid black;
-    border-radius: 10px;
-    padding: 7px;
-}
-
-#displayDrawResult p {
-    font-weight: bold;
+.my-card_3 {
+    grid-area: my-card3;
+    margin-top: 45%;
 }
 
 footer {
