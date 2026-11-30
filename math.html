@@ -9,25 +9,267 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/math.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <title>Quiz na czas z rankingiem | Matma</title>
 </head>
 <body>
+    <script>
+    $(function() {
+        //baza pytań
+        const questions = [
+            {
+                question: "Ile wynosi 7 * 8?",
+                answers: ["54","56","64","48"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi pierwiastek z 81",
+                answers: ["8","7","9","6"],
+                correct: 2
+            },
+            {
+                question: "Rozwiąż równanie: 2x + 6 = 16",
+                answers: ["4", "5", "6", "7"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi pole kwadratu o boku 6 cm?",
+                answers: ["12 cm²", "24 cm²", "30 cm²", "36 cm²"],
+                correct: 3
+            },
+            {
+                question: "Jaka jest suma kątów wewnętrznych trójkąta?",
+                answers: ["90°", "180°", "270°", "360°"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 12²?",
+                answers: ["124", "144", "122", "164"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 15% z 200?",
+                answers: ["15", "20", "25", "30"],
+                correct: 3
+            },
+            {
+                question: "Jak nazywa się trójkąt, który ma wszystkie boki równej długości?",
+                answers: ["Równoramienny", "Prostokątny", "Równoboczny", "Rozwartokątny"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 3³?",
+                answers: ["9", "18", "27", "36"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi obwód prostokąta o bokach 4 cm i 7 cm?",
+                answers: ["11 cm", "22 cm", "28 cm", "14 cm"],
+                correct: 1
+            },
+            {
+                question: "Jaka jest liczba przeciwna do -12?",
+                answers: ["-12", "0", "1/12", "12"],
+                correct: 3
+            },
+            {
+                question: "Ile wynosi 0,5 * 80?",
+                answers: ["20", "30", "40", "50"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi pierwiastek kwadratowy z 144?",
+                answers: ["10", "11", "12", "14"],
+                correct: 2
+            },
+            {
+                question: "Jak nazywa się kąt o mierze 90°?",
+                answers: ["Ostry", "Prosty", "Rozwarty", "Pełny"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 7 * 9 - 13?",
+                answers: ["40", "48", "50", "56"],
+                correct: 2
+            },
+            {
+                question: "Jaki jest wynik działania 3/4 + 1/4?",
+                answers: ["1", "3/8", "4/8", "2"],
+                correct: 0
+            },
+            {
+                question: "Ile wynosi 25% z liczby 80?",
+                answers: ["10", "15", "20", "25"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 2⁵?",
+                answers: ["16", "24", "32", "64"],
+                correct: 2
+            },
+            {
+                question: "Ile boków ma ośmiokąt?",
+                answers: ["6", "7", "8", "9"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 1000 / 25?",
+                answers: ["25", "30", "40", "50"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 9 * 12?",
+                answers: ["98", "108", "118", "96"],
+                correct: 1
+            },
+            {
+                question: "Rozwiąż równanie: 3x = 21",
+                answers: ["6", "7", "8", "9"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 2⁴ + 2?",
+                answers: ["16", "18", "20", "22"],
+                correct: 1
+            },
+            {
+                question: "Jaki jest wynik działania 45 / 5?",
+                answers: ["8", "9", "10", "11"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 30% z 150?",
+                answers: ["30", "35", "45", "50"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi obwód kwadratu o boku 9 cm?",
+                answers: ["18 cm", "27 cm", "36 cm", "81 cm"],
+                correct: 2
+            },
+            {
+                question: "Jaka jest liczba odwrotna do 4?",
+                answers: ["-4", "1/4", "4", "1/2"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 15²?",
+                answers: ["125", "200", "225", "250"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 1/2 z liczby 96?",
+                answers: ["42", "46", "48", "52"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi suma liczb 125 i 375?",
+                answers: ["400", "450", "500", "550"],
+                correct: 2
+            },
+            {
+                question: "Jak nazywa się czworokąt mający wszystkie boki równej długości?",
+                answers: ["Trapez", "Romb", "Prostokąt", "Deltoid"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi 5! (silnia)?",
+                answers: ["25", "60", "100", "120"],
+                correct: 3
+            },
+            {
+                question: "Ile wynosi 0,25 * 400?",
+                answers: ["50", "75", "100", "125"],
+                correct: 2
+            },
+            {
+                question: "Jaki jest wynik działania 8² - 6²?",
+                answers: ["20", "24", "28", "32"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 3/5 z liczby 100?",
+                answers: ["40", "50", "60", "80"],
+                correct: 2
+            },
+            {
+                question: "Ile stopni ma kąt półpełny?",
+                answers: ["90°", "180°", "270°", "360°"],
+                correct: 1
+            },
+            {
+                question: "Ile wynosi pierwiastek kwadratowy z 196?",
+                answers: ["12", "13", "14", "16"],
+                correct: 2
+            },
+            {
+                question: "Rozwiąż równanie: x - 17 = 28",
+                answers: ["35", "40", "45", "55"],
+                correct: 2
+            },
+            {
+                question: "Ile wynosi 11 * 11?",
+                answers: ["111", "121", "131", "141"],
+                correct: 1
+            },
+            {
+                question: "Jaki jest wynik działania 144 / 12 + 8?",
+                answers: ["18", "20", "22", "24"],
+                correct: 1
+            }
+        ]
+        //losowanie 10 randomowych pytan
+        let drawnQuestions = [];
+        let questionsCopy = [...questions];
+        questionsCopy.sort(() => Math.random() - 0.5);
+        drawnQuestions = questionsCopy.slice(0, 10);
+        let currentQuestion = 0;
+
+        function displayQuestion() {
+            $("#question").text(drawnQuestions[currentQuestion].question);
+            $("#answers").empty();
+            for (let i = 0; i < drawnQuestions[currentQuestion].answers.length; i++) {
+                $("#answers").append("<button class='btn my-button' value='" + i + "'>" + drawnQuestions[currentQuestion].answers[i] + "</button>");
+            }
+            $("#questionNumber").text(currentQuestion + "/10")
+        }
+        displayQuestion();
+        $("#answers").on("click", "button", function() {
+            currentQuestion++;
+            if (currentQuestion < drawnQuestions.length) {
+                displayQuestion();
+            }
+});
+    });
+</script>
     <div id="navBar">
         <!-- Kod z bootstrapa \/-->
         <nav class="navbar navbar-expand-lg navbar-light bg-light" style="border-bottom: 5px solid #0062ff;">
             <div class="container-fluid">
-                <img src="img/White-rabbit-with-watch.png" alt="" width="50" height="50" class="d-inline-block align-text-top">
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                    <a href="index.html">
+                        <img src="img/White-rabbit-with-watch.png" alt="" width="50" height="50" class="d-inline-block align-text-top">
+                    </a>                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav">
                         <a class="nav-link active" aria-current="page" href="index.html">Główna</a>
-                        <a class="nav-link" href="topic.html">Losuj temat</a>
+                        <a class="nav-link" href="topic.html">Wybierz temat</a>
                     </div>
                 </div>
             </div>
         </nav>
+    </div>
+    <div id="Container">
+        <div id="window">
+            <div id="question">
+
+            </div>
+            <div id="answers">
+
+            </div>
+            <div id="questionNumber"></div>
+        </div>
     </div>
 </body>
 </html>
