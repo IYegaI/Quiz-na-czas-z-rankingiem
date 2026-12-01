@@ -224,22 +224,71 @@
         questionsCopy.sort(() => Math.random() - 0.5);
         drawnQuestions = questionsCopy.slice(0, 10);
         let currentQuestion = 0;
+        let points = 0;
+        let timeLeft = 15;
+        let timer;
 
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
             $("#answers").empty();
             for (let i = 0; i < drawnQuestions[currentQuestion].answers.length; i++) {
-                $("#answers").append("<button class='btn my-button' value='" + i + "'>" + drawnQuestions[currentQuestion].answers[i] + "</button>");
+                $("#answers").append("<button class='btn my-button my-button"+i+"' value='" + i + "'>" + drawnQuestions[currentQuestion].answers[i] + "</button>");
             }
-            $("#questionNumber").text(currentQuestion + "/10")
+            $("#questionNumber").text((currentQuestion+1) + "/10");
+            startTimer();
         }
-        displayQuestion();
-        $("#answers").on("click", "button", function() {
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 15;
+            $("#timerBar").css("width", "100%");
+            timer = setInterval(function() {
+                timeLeft--;
+                $("#timerBar").css("width", (timeLeft / 15 * 100) + "%");
+                if (timeLeft == 0) {
+                    stopTimer();
+                    $("#answers button").prop("disabled", true);
+                    let correctAnswer = drawnQuestions[currentQuestion].correct;
+                    $("#answers button").each(function() {
+                        if (Number($(this).val()) === correctAnswer) {
+                            $(this).addClass("correct");
+                        }
+                    });
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+        function stopTimer() {
+            clearInterval(timer);
+        }
+        function nextQuestion() {
+            setTimeout(function() {
             currentQuestion++;
             if (currentQuestion < drawnQuestions.length) {
                 displayQuestion();
             }
-});
+            }, 2000);
+        }
+
+        displayQuestion();
+        $("#answers").on("click", "button", function() {
+            stopTimer();
+            $("#answers button").prop("disabled", true);
+            let answer = Number($(this).val());
+            let correctAnswer = drawnQuestions[currentQuestion].correct;
+            if (answer === correctAnswer) {
+                points += 10 + timeLeft;
+            }
+            $("#answers button").each(function() {
+                if (Number($(this).val()) === correctAnswer) {
+                    $(this).addClass("correct");
+                }
+            });
+            if (answer !== correctAnswer) {
+                $(this).addClass("incorrect");
+            }
+            nextQuestion();
+        });
     });
 </script>
     <div id="navBar">
@@ -264,6 +313,9 @@
         <div id="window">
             <div id="question">
 
+            </div>
+            <div id="timer">
+                <div id="timerBar"></div>
             </div>
             <div id="answers">
 
