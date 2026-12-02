@@ -12,6 +12,14 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <title>Quiz na czas z rankingiem | Wynik</title>
 </head>
+<script>
+    $(function(){
+        let nickname = localStorage.getItem("nickname");
+        let points = localStorage.getItem("points");
+        let correctAnswersPoints = localStorage.getItem("correctAnswers")
+        $("#window").append("<p>Brawo "+nickname+"! Zdobyłeś "+points+" pkt. <br> Liczba poprawnych odpowiedzi wynosi: "+correctAnswersPoints);
+    })
+</script>
 <body>
     <div id="navBar">
         <!-- Kod z bootstrapa \/-->
@@ -31,7 +39,10 @@
             </div>
         </nav>
     </div>
-    <div id>
+    <div id="Container">
+        <div id="window">
+            <h2>WYNIK</h2>
 
+        </div>
     </div>
 </body>

@@ -9,3 +9,22 @@ body {
     background-position: center;
     background-repeat: no-repeat;
 }
+
+.Container {
+    display: grid;
+    grid-template-columns: 100%;
+    justify-items: center;
+    align-items: center;
+    grid-template-areas: 
+    "page";
+}
+
+#window {
+    grid-area: page;
+    background-color: #0062ff;
+    color: white;
+    border-radius: 20px;
+    text-align: center;
+    margin: 10% 20% 0 20%;
+    padding: 10%;
+}

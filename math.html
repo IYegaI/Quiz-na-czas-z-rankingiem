@@ -227,6 +227,7 @@
         let points = 0;
         let timeLeft = 15;
         let timer;
+        let correctAnswersPoints = 0;
 
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
@@ -266,6 +267,10 @@
             currentQuestion++;
             if (currentQuestion < drawnQuestions.length) {
                 displayQuestion();
+            } else {
+                localStorage.setItem("points", points);
+                localStorage.setItem("correctAnswers", correctAnswersPoints);
+                window.location.href = "result.html";
             }
             }, 2000);
         }
@@ -278,6 +283,7 @@
             let correctAnswer = drawnQuestions[currentQuestion].correct;
             if (answer === correctAnswer) {
                 points += 10 + timeLeft;
+                correctAnswersPoints++;
             }
             $("#answers button").each(function() {
                 if (Number($(this).val()) === correctAnswer) {
