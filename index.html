@@ -9,8 +9,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/main.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <title>Quiz na czas z rankingiem</title>
 </head>
+<script>
+    $(function() {
+       $(".my-button").click(function() {
+        let nickname = $("#nickname").val().trim();
+            if (nickname.length == 0) {
+                $("#warning").html('<div class="alert alert-warning" role="alert">Pole imię nie może być puste!</div>');
+            } else {
+                window.location.href = "topic.html";
+                localStorage.setItem("nickname", nickname);
+            }
+        });
+
+    })
+</script>
 <body>
     <div id="Container">
             <img src="img/White-rabbit-with-watch.png" alt="Biały królik z zegarkiem">
@@ -18,8 +33,21 @@
                 <h1>Quiz na czas</h1>
                 <h3>Z rankingiem</h3>
             </div>
+            <form action="index.html">
+                <h5>Wpisz swój nickname</h5>
+                <input type="text" id="nickname">
+                <div id="warning" class="mt-2">
+                    
+                </div>
+            </form>
             <!-- Kod z bootstrapa \/ -->
-        <button class="btn my-button" onclick="window.location.href='topic.html'">START</button>
+        <button class="btn my-button" >START</button>
+        <div class="list">
+            <h5>Najlepsi gracze</h5 >    
+            <ol>
+
+            </ol>
+        </div>    
     </div>
 </body>
 </html>
