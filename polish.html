@@ -13,24 +13,383 @@
     <title>Quiz na czas z rankingiem | Polski</title>
 </head>
 <body>
+    <script>
+        $(function() {
+            //baza pytań
+            const questions = [
+                    {
+                        question: "Która część mowy odpowiada na pytania: kto? co?",
+                        answers: ["Czasownik", "Rzeczownik", "Przymiotnik", "Przysłówek"],
+                        correct: 1
+                    },
+                    {
+                        question: "Które słowo jest przymiotnikiem?",
+                        answers: ["Szybko", "Biegać", "Ładny", "Dom"],
+                        correct: 2
+                    },
+                    {
+                        question: "Jaką częścią mowy jest słowo „biegać”?",
+                        answers: ["Rzeczownik", "Przymiotnik", "Czasownik", "Przysłówek"],
+                        correct: 2
+                    },
+                    {
+                        question: "Które zdanie jest zdaniem pojedynczym?",
+                        answers: [
+                            "Pada deszcz i wieje wiatr.",
+                            "Kiedy wróciłem, nikogo nie było.",
+                            "Uczniowie piszą sprawdzian.",
+                            "Poszedłem do sklepu, ponieważ zabrakło chleba."
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Który wyraz jest przysłówkiem?",
+                        answers: ["Piękny", "Pięknie", "Piękność", "Piękniejszy"],
+                        correct: 1
+                    },
+                    {
+                        question: "Jak nazywa się osoba opowiadająca wydarzenia w utworze literackim?",
+                        answers: ["Podmiot liryczny", "Narrator", "Autor", "Bohater"],
+                        correct: 1
+                    },
+                    {
+                        question: "Czym jest epitet?",
+                        answers: [
+                            "Zestawieniem dwóch przeciwieństw",
+                            "Określeniem rzeczownika",
+                            "Powtórzeniem tego samego wyrazu",
+                            "Pytaniem bez oczekiwania odpowiedzi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Który przykład jest porównaniem?",
+                        answers: [
+                            "Morze łez",
+                            "Szybki jak błyskawica",
+                            "Cisza krzyczała",
+                            "Złote serce"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Czym jest metafora?",
+                        answers: [
+                            "Wyrazem dźwiękonaśladowczym",
+                            "Przenośnią",
+                            "Powtórzeniem",
+                            "Zdrobnieniem"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Który wyraz jest wykrzyknikiem?",
+                        answers: ["Ponieważ", "Ach!", "Podczas", "Bardzo"],
+                        correct: 1
+                    },
+                    {
+                        question: "Który wyraz należy zapisać przez „ó”?",
+                        answers: ["G...ra", "Ch...r", "Kr...l", "M...zg"],
+                        correct: 2
+                    },
+                    {
+                        question: "Który wyraz zapisujemy przez „rz”?",
+                        answers: ["Mo...e", "K...ak", "G...ebień", "B...eg"],
+                        correct: 2
+                    },
+                    {
+                        question: "Które zdanie jest zapisane poprawnie?",
+                        answers: [
+                            "Napewno przyjdę jutro.",
+                            "Na pewno przyjdę jutro.",
+                            "Na peewno przyjdę jutro.",
+                            "Napewno przyjde jutro."
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Który wyraz jest synonimem słowa „odważny”?",
+                        answers: ["Tchórzliwy", "Dzielny", "Nieśmiały", "Ostrożny"],
+                        correct: 1
+                    },
+                    {
+                        question: "Który wyraz jest antonimem słowa „wysoki”?",
+                        answers: ["Wielki", "Niski", "Szeroki", "Długi"],
+                        correct: 1
+                    },
+                    {
+                        question: "Jak nazywa się wyraz o takim samym brzmieniu, ale innym znaczeniu?",
+                        answers: ["Synonim", "Antonim", "Homonim", "Archaizm"],
+                        correct: 2
+                    },
+                    {
+                        question: "Który przykład jest personifikacją?",
+                        answers: [
+                            "Wiatr śpiewał wśród drzew.",
+                            "Biały jak śnieg.",
+                            "Morze łez.",
+                            "Szybki samochód."
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Czym jest archaizm?",
+                        answers: [
+                            "Nowym wyrazem",
+                            "Wyrazem przestarzałym",
+                            "Wyrazem obraźliwym",
+                            "Wyrazem zapożyczonym"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "W której epoce tworzył Adam Mickiewicz?",
+                        answers: ["Renesans", "Barok", "Romantyzm", "Pozytywizm"],
+                        correct: 2
+                    },
+                    {
+                        question: "Kto napisał „Pana Tadeusza”?",
+                        answers: ["Juliusz Słowacki", "Adam Mickiewicz", "Henryk Sienkiewicz", "Bolesław Prus"],
+                        correct: 1
+                    },
+                    {
+                        question: "Kto jest autorem „Lalki”?",
+                        answers: ["Bolesław Prus", "Eliza Orzeszkowa", "Stefan Żeromski", "Adam Mickiewicz"],
+                        correct: 0
+                    },
+                    {
+                        question: "W jakiej epoce rozgrywa się akcja „Pana Tadeusza”?",
+                        answers: ["W średniowieczu", "W czasach napoleońskich", "W starożytności", "W XX wieku"],
+                        correct: 1
+                    },
+                    {
+                        question: "Kto napisał „Quo vadis”?",
+                        answers: ["Henryk Sienkiewicz", "Władysław Reymont", "Bolesław Prus", "Stefan Żeromski"],
+                        correct: 0
+                    },
+                    {
+                        question: "Jak nazywa się główny bohater „Lalki”?",
+                        answers: ["Tomasz Judym", "Stanisław Wokulski", "Jacek Soplica", "Cezary Baryka"],
+                        correct: 1
+                    },
+                    {
+                        question: "Kto napisał „Zemstę”?",
+                        answers: ["Juliusz Słowacki", "Aleksander Fredro", "Adam Mickiewicz", "Ignacy Krasicki"],
+                        correct: 1
+                    },
+                    {
+                        question: "Jakim gatunkiem literackim jest „Zemsta”?",
+                        answers: ["Tragedią", "Powieścią", "Komedią", "Eposem"],
+                        correct: 2
+                    },
+                    {
+                        question: "Kto jest autorem „Dziadów” cz. III?",
+                        answers: ["Adam Mickiewicz", "Juliusz Słowacki", "Cyprian Kamil Norwid", "Zygmunt Krasiński"],
+                        correct: 0
+                    },
+                    {
+                        question: "Kim był Jacek Soplica w „Panu Tadeuszu”?",
+                        answers: ["Sędzią", "Księdzem Robakiem", "Woźnym", "Podkomorzym"],
+                        correct: 1
+                    },
+                    {
+                        question: "Kto napisał „Wesele”?",
+                        answers: ["Stanisław Wyspiański", "Stefan Żeromski", "Władysław Reymont", "Gabriela Zapolska"],
+                        correct: 0
+                    },
+                    {
+                        question: "W jakiej epoce powstało „Wesele”?",
+                        answers: ["Romantyzm", "Pozytywizm", "Młoda Polska", "Oświecenie"],
+                        correct: 2
+                    },
+                    {
+                        question: "Kto napisał „Kamienie na szaniec”?",
+                        answers: ["Aleksander Kamiński", "Krzysztof Kamil Baczyński", "Miron Białoszewski", "Gustaw Herling-Grudziński"],
+                        correct: 0
+                    },
+                    {
+                        question: "Jak mieli na imię bohaterowie „Kamieni na szaniec”?",
+                        answers: [
+                            "Rudy, Alek i Zośka",
+                            "Cezary, Seweryn i Karol",
+                            "Jacek, Maciej i Tadeusz",
+                            "Staś, Nel i Kali"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Kto napisał „Ferdydurke”?",
+                        answers: ["Witold Gombrowicz", "Bruno Schulz", "Stanisław Lem", "Sławomir Mrożek"],
+                        correct: 0
+                    },
+                    {
+                        question: "Jak nazywa się osoba mówiąca w wierszu?",
+                        answers: ["Narrator", "Podmiot liryczny", "Autor", "Recenzent"],
+                        correct: 1
+                    },
+                    {
+                        question: "Czym jest apostrofa?",
+                        answers: [
+                            "Bezpośrednim zwrotem do adresata",
+                            "Zestawieniem wyrazów przeciwnych",
+                            "Powtórzeniem głosek",
+                            "Przenośnią"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Który gatunek literacki przedstawia wydarzenia w formie dialogów i jest przeznaczony do wystawienia na scenie?",
+                        answers: ["Liryka", "Epika", "Dramat", "Epos"],
+                        correct: 2
+                    },
+                    {
+                        question: "Ile sylab ma wyraz „biblioteka”?",
+                        answers: ["3", "4", "5", "6"],
+                        correct: 1
+                    },
+                    {
+                        question: "Które zdanie zawiera orzeczenie?",
+                        answers: [
+                            "Piękny, słoneczny dzień.",
+                            "Uczeń czyta książkę.",
+                            "Wysoki budynek przy ulicy.",
+                            "Czerwony samochód."
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Jak nazywa się część zdania określająca wykonawcę czynności?",
+                        answers: ["Dopełnienie", "Przydawka", "Podmiot", "Okolicznik"],
+                        correct: 2
+                    },
+                    {
+                        question: "Który zapis jest poprawny?",
+                        answers: [
+                            "w każdym bądź razie",
+                            "w każdym razie",
+                            "w każdym raziem",
+                            "w każdym razież"
+                        ],
+                        correct: 1
+                    }
+                ];
+            //losowanie 10 randomowych pytan
+            let drawnQuestions = [];
+            let questionsCopy = [...questions];
+            questionsCopy.sort(() => Math.random() - 0.5);
+            drawnQuestions = questionsCopy.slice(0, 10);
+            let currentQuestion = 0;
+            let points = 0;
+            let timeLeft = 15;
+            let timer;
+            let correctAnswersPoints = 0;
+            let wrongAnswers = [];
+
+            function displayQuestion() {
+                $("#question").text(drawnQuestions[currentQuestion].question);
+                $("#answers").empty();
+                for (let i = 0; i < drawnQuestions[currentQuestion].answers.length; i++) {
+                    $("#answers").append("<button class='btn my-button my-button"+i+"' value='" + i + "'>" + drawnQuestions[currentQuestion].answers[i] + "</button>");
+                }
+                $("#questionNumber").text((currentQuestion+1) + "/10");
+                startTimer();
+            }
+
+            function startTimer() {
+                clearInterval(timer);
+                timeLeft = 15;
+                $("#timerBar").css("width", "100%");
+                timer = setInterval(function() {
+                    timeLeft--;
+                    $("#timerBar").css("width", (timeLeft / 15 * 100) + "%");
+                    if (timeLeft == 0) {
+                        stopTimer();
+                        $("#answers button").prop("disabled", true);
+                        let correctAnswer = drawnQuestions[currentQuestion].correct;
+                        $("#answers button").each(function() {
+                            if (Number($(this).val()) === correctAnswer) {
+                                $(this).addClass("correct");
+                            }
+                        });
+                        nextQuestion();
+                    }
+                }, 1000);
+            }
+            function stopTimer() {
+                clearInterval(timer);
+            }
+            function nextQuestion() {
+                setTimeout(function() {
+                currentQuestion++;
+                if (currentQuestion < drawnQuestions.length) {
+                    displayQuestion();
+                } else {
+                    localStorage.setItem("points", points);
+                    localStorage.setItem("correctAnswers", correctAnswersPoints);
+                    localStorage.setItem("wrongAnswers", JSON.stringify(wrongAnswers));
+                    window.location.href = "result.html";
+                }
+                }, 2000);
+            }
+
+            displayQuestion();
+            $("#answers").on("click", "button", function() {
+                stopTimer();
+                $("#answers button").prop("disabled", true);
+                let answer = Number($(this).val());
+                let correctAnswer = drawnQuestions[currentQuestion].correct;
+                if (answer === correctAnswer) {
+                    points += 10 + timeLeft;
+                    correctAnswersPoints++;
+                } else {
+                    wrongAnswers.push({
+                        question: drawnQuestions[currentQuestion].question,
+                        correctAnswer: drawnQuestions[currentQuestion].answers[correctAnswer],
+                        userAnswer: drawnQuestions[currentQuestion].answers[answer]
+                    });
+                }
+
+                $("#answers button").each(function() {
+                    if (Number($(this).val()) === correctAnswer) {
+                        $(this).addClass("correct");
+                    }
+                });
+                if (answer !== correctAnswer) {
+                    $(this).addClass("incorrect");
+                }
+                nextQuestion();
+            });
+        });
+    </script>
     <div id="navBar">
         <!-- Kod z bootstrapa \/-->
         <nav class="navbar navbar-expand-lg navbar-light bg-light" style="border-bottom: 5px solid #0062ff;">
             <div class="container-fluid">
-                <a href="index.html">
-                    <img src="img/White-rabbit-with-watch.png" alt="" width="50" height="50" class="d-inline-block align-text-top">
-                </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                    <a href="index.html">
+                        <img src="img/White-rabbit-with-watch.png" alt="" width="50" height="50" class="d-inline-block align-text-top">
+                    </a>                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav">
                         <a class="nav-link active" aria-current="page" href="index.html">Główna</a>
-                        <a class="nav-link" href="topic.html">Losuj temat</a>
+                        <a class="nav-link" href="topic.html">Wybierz temat</a>
                     </div>
                 </div>
             </div>
         </nav>
+    </div>
+    <div id="Container">
+        <div id="window">
+            <div id="question">
+            </div>
+            <div id="timer">
+                <div id="timerBar"></div>
+            </div>
+            <div id="answers">
+            </div>
+            <div id="questionNumber"></div>
+        </div>
     </div>
 </body>
 </html>

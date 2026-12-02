@@ -13,6 +13,329 @@
     <title>Quiz na czas z rankingiem | Zawód</title>
 </head>
 <body>
+<script>
+    $(function() {
+        //baza pytań
+        const questions = [
+            {
+                question: "Który znacznik HTML służy do utworzenia hiperłącza?",
+                answers: ["<link>", "<a>", "<href>", "<url>"],
+                correct: 1
+            },
+            {
+                question: "Który znacznik HTML służy do wstawienia obrazu?",
+                answers: ["<picture>", "<image>", "<img>", "<src>"],
+                correct: 2
+            },
+            {
+                question: "Który atrybut określa alternatywny tekst obrazu?",
+                answers: ["title", "alt", "src", "name"],
+                correct: 1
+            },
+            {
+                question: "Który znacznik HTML służy do utworzenia listy uporządkowanej?",
+                answers: ["<ul>", "<li>", "<ol>", "<dl>"],
+                correct: 2
+            },
+            {
+                question: "Który znacznik służy do utworzenia komórki nagłówkowej tabeli?",
+                answers: ["<td>", "<tr>", "<th>", "<thead>"],
+                correct: 2
+            },
+            {
+                question: "Jaki atrybut formularza określa adres, na który zostaną wysłane dane?",
+                answers: ["method", "action", "target", "href"],
+                correct: 1
+            },
+            {
+                question: "Która metoda formularza przesyła dane w treści żądania HTTP?",
+                answers: ["GET", "POST", "LINK", "SEND"],
+                correct: 1
+            },
+            {
+                question: "Który typ pola formularza umożliwia wpisanie hasła?",
+                answers: ["text", "password", "hidden", "email"],
+                correct: 1
+            },
+            {
+                question: "Który element HTML służy do grupowania pól formularza?",
+                answers: ["<group>", "<fieldset>", "<formgroup>", "<section>"],
+                correct: 1
+            },
+            {
+                question: "Który znacznik HTML służy do dołączenia zewnętrznego arkusza CSS?",
+                answers: ["<style>", "<css>", "<link>", "<script>"],
+                correct: 2
+            },
+            {
+                question: "Który selektor CSS odnosi się do elementu o identyfikatorze container?",
+                answers: [".container", "#container", "container", "*container"],
+                correct: 1
+            },
+            {
+                question: "Który selektor CSS odnosi się do wszystkich elementów posiadających klasę box?",
+                answers: ["#box", "box", ".box", "*box"],
+                correct: 2
+            },
+            {
+                question: "Która właściwość CSS zmienia kolor tekstu?",
+                answers: ["background-color", "font-color", "color", "text-style"],
+                correct: 2
+            },
+            {
+                question: "Która właściwość CSS odpowiada za odstęp wewnątrz elementu?",
+                answers: ["margin", "padding", "border", "gap"],
+                correct: 1
+            },
+            {
+                question: "Która właściwość CSS odpowiada za odstęp na zewnątrz elementu?",
+                answers: ["padding", "margin", "outline", "width"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza display: flex?",
+                answers: [
+                    "Ukrycie elementu",
+                    "Włączenie układu elastycznego",
+                    "Ustawienie elementu na środku ekranu",
+                    "Zablokowanie przewijania"
+                ],
+                correct: 1
+            },
+            {
+                question: "Która właściwość CSS ustawia grubość czcionki?",
+                answers: ["font-size", "font-style", "font-weight", "text-weight"],
+                correct: 2
+            },
+            {
+                question: "Do czego służy media query w CSS?",
+                answers: [
+                    "Do dodawania filmów",
+                    "Do tworzenia animacji",
+                    "Do dostosowywania stylów do warunków urządzenia",
+                    "Do importowania JavaScript"
+                ],
+                correct: 2
+            },
+            {
+                question: "Które słowo kluczowe deklaruje zmienną o zasięgu blokowym w JavaScript?",
+                answers: ["var", "let", "define", "int"],
+                correct: 1
+            },
+            {
+                question: "Który operator JavaScript sprawdza wartość i typ danych?",
+                answers: ["==", "=", "===", "!="],
+                correct: 2
+            },
+            {
+                question: "Jaka jest wartość wyrażenia typeof 123?",
+                answers: ["integer", "number", "string", "object"],
+                correct: 1
+            },
+            {
+                question: "Która metoda JavaScript dodaje element na końcu tablicy?",
+                answers: ["pop()", "shift()", "push()", "unshift()"],
+                correct: 2
+            },
+            {
+                question: "Która metoda JavaScript usuwa ostatni element tablicy?",
+                answers: ["push()", "pop()", "shift()", "slice()"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy document.querySelector()?",
+                answers: [
+                    "Do usuwania elementów HTML",
+                    "Do pobierania pierwszego elementu pasującego do selektora CSS",
+                    "Do tworzenia tablic",
+                    "Do wysyłania formularzy"
+                ],
+                correct: 1
+            },
+            {
+                question: "Która metoda jQuery pobiera lub ustawia tekst elementu?",
+                answers: ["html()", "val()", "text()", "css()"],
+                correct: 2
+            },
+            {
+                question: "Co robi metoda jQuery append()?",
+                answers: [
+                    "Usuwa element",
+                    "Dodaje zawartość na końcu wybranego elementu",
+                    "Zastępuje całą zawartość elementu",
+                    "Ukrywa element"
+                ],
+                correct: 1
+            },
+            {
+                question: "Która funkcja jQuery wykonuje kod po załadowaniu struktury DOM?",
+                answers: [
+                    "$(function() {})",
+                    "$.load()",
+                    "$(document).remove()",
+                    "$.readyNow()"
+                ],
+                correct: 0
+            },
+            {
+                question: "Która metoda jQuery obsługuje zdarzenie kliknięcia?",
+                answers: ["on('click', ...)", "clicking()", "event('click')", "addClick()"],
+                correct: 0
+            },
+            {
+                question: "Który operator PHP służy do łączenia ciągów znaków?",
+                answers: ["+", ".", "&", ","],
+                correct: 1
+            },
+            {
+                question: "Którym znakiem rozpoczyna się zmienna w PHP?",
+                answers: ["#", "@", "$", "&"],
+                correct: 2
+            },
+            {
+                question: "Która instrukcja PHP wyświetla tekst na stronie?",
+                answers: ["echo", "printText", "write", "display"],
+                correct: 0
+            },
+            {
+                question: "Która funkcja PHP sprawdza liczbę elementów tablicy?",
+                answers: ["count()", "length()", "size()", "sizeofArray()"],
+                correct: 0
+            },
+            {
+                question: "Która funkcja PHP rozpoczyna sesję?",
+                answers: ["start_session()", "session_start()", "new_session()", "session_begin()"],
+                correct: 1
+            },
+            {
+                question: "Która superglobalna tablica PHP przechowuje dane przesłane metodą POST?",
+                answers: ["$_GET", "$_POST", "$_SESSION", "$_SERVER"],
+                correct: 1
+            },
+            {
+                question: "Która funkcja PHP może zabezpieczyć tekst przed interpretacją jako kod HTML?",
+                answers: ["htmlspecialchars()", "strlen()", "strtolower()", "explode()"],
+                correct: 0
+            },
+            {
+                question: "Które polecenie SQL pobiera dane z tabeli?",
+                answers: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+                correct: 2
+            },
+            {
+                question: "Które polecenie SQL dodaje nowy rekord do tabeli?",
+                answers: ["INSERT INTO", "ADD ROW", "CREATE ROW", "UPDATE"],
+                correct: 0
+            },
+            {
+                question: "Które polecenie SQL zmienia istniejące rekordy?",
+                answers: ["SELECT", "UPDATE", "INSERT", "CREATE"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy klauzula WHERE w SQL?",
+                answers: [
+                    "Do sortowania wyników",
+                    "Do filtrowania rekordów według warunku",
+                    "Do usuwania tabel",
+                    "Do tworzenia bazy danych"
+                ],
+                correct: 1
+            },
+            {
+                question: "Która klauzula SQL sortuje wyniki zapytania?",
+                answers: ["GROUP BY", "ORDER BY", "SORT BY", "FILTER BY"],
+                correct: 1
+            }
+        ];
+        //losowanie 10 randomowych pytan
+        let drawnQuestions = [];
+        let questionsCopy = [...questions];
+        questionsCopy.sort(() => Math.random() - 0.5);
+        drawnQuestions = questionsCopy.slice(0, 10);
+        let currentQuestion = 0;
+        let points = 0;
+        let timeLeft = 15;
+        let timer;
+        let correctAnswersPoints = 0;
+        let wrongAnswers = [];
+
+        function displayQuestion() {
+            $("#question").text(drawnQuestions[currentQuestion].question);
+            $("#answers").empty();
+            for (let i = 0; i < drawnQuestions[currentQuestion].answers.length; i++) {
+                $("#answers").append("<button class='btn my-button my-button"+i+"' value='" + i + "'>" + drawnQuestions[currentQuestion].answers[i] + "</button>");
+            }
+            $("#questionNumber").text((currentQuestion+1) + "/10");
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 15;
+            $("#timerBar").css("width", "100%");
+            timer = setInterval(function() {
+                timeLeft--;
+                $("#timerBar").css("width", (timeLeft / 15 * 100) + "%");
+                if (timeLeft == 0) {
+                    stopTimer();
+                    $("#answers button").prop("disabled", true);
+                    let correctAnswer = drawnQuestions[currentQuestion].correct;
+                    $("#answers button").each(function() {
+                        if (Number($(this).val()) === correctAnswer) {
+                            $(this).addClass("correct");
+                        }
+                    });
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+        function stopTimer() {
+            clearInterval(timer);
+        }
+        function nextQuestion() {
+            setTimeout(function() {
+            currentQuestion++;
+            if (currentQuestion < drawnQuestions.length) {
+                displayQuestion();
+            } else {
+                localStorage.setItem("points", points);
+                localStorage.setItem("correctAnswers", correctAnswersPoints);
+                localStorage.setItem("wrongAnswers", JSON.stringify(wrongAnswers));
+                window.location.href = "result.html";
+            }
+            }, 2000);
+        }
+
+        displayQuestion();
+        $("#answers").on("click", "button", function() {
+            stopTimer();
+            $("#answers button").prop("disabled", true);
+            let answer = Number($(this).val());
+            let correctAnswer = drawnQuestions[currentQuestion].correct;
+            if (answer === correctAnswer) {
+                points += 10 + timeLeft;
+                correctAnswersPoints++;
+            } else {
+                wrongAnswers.push({
+                    question: drawnQuestions[currentQuestion].question,
+                    correctAnswer: drawnQuestions[currentQuestion].answers[correctAnswer],
+                    userAnswer: drawnQuestions[currentQuestion].answers[answer]
+                });
+            }
+
+            $("#answers button").each(function() {
+                if (Number($(this).val()) === correctAnswer) {
+                    $(this).addClass("correct");
+                }
+            });
+            if (answer !== correctAnswer) {
+                $(this).addClass("incorrect");
+            }
+            nextQuestion();
+        });
+    });
+</script>
     <div id="navBar">
         <!-- Kod z bootstrapa \/-->
         <nav class="navbar navbar-expand-lg navbar-light bg-light" style="border-bottom: 5px solid #0062ff;">
@@ -25,11 +348,23 @@
                     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav">
                         <a class="nav-link active" aria-current="page" href="index.html">Główna</a>
-                        <a class="nav-link" href="topic.html">Losuj temat</a>
+                        <a class="nav-link" href="topic.html">Wybierz temat</a>
                     </div>
                 </div>
             </div>
         </nav>
+    </div>
+    <div id="Container">
+        <div id="window">
+            <div id="question">
+            </div>
+            <div id="timer">
+                <div id="timerBar"></div>
+            </div>
+            <div id="answers">
+            </div>
+            <div id="questionNumber"></div>
+        </div>
     </div>
 </body>
 </html>

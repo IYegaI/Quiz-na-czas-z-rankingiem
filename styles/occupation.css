@@ -2,3 +2,125 @@
     margin: 0;
 }
 
+body {
+    background-image: url(../img/Tajemniczy-quiz.png);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#Container {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: 100%;
+    grid-template-areas:
+    "window"
+}
+
+#window {
+    margin-top: 20%;
+    background-color: rgb(0, 98, 255, 0.7);
+    width: 85%;
+    height: 80%;
+    text-align: center;
+    border-radius: 10px;
+}
+
+#question {
+    background-color: white;
+    border-radius: 5px;
+    margin: 15% 20% 0 20%;
+    height: 10%;
+    padding: 10px;
+    font-weight: bold;
+}
+
+#answers {
+    width: 90%;
+    margin: 10% 0 10% 5%;
+    grid-area: answers;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-areas: 
+    "button0 button1"
+    "button2 button3";
+    gap: 15px;
+}
+
+#questionNumber {
+    grid-area: questionNumber;
+    text-align: center;
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.my-button0 {
+    grid-area: button0;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    border: white solid 2px;
+}
+
+.my-button1 {
+    grid-area: button1;
+    background-color: rgb(21, 255, 0);
+    color: white;
+    font-weight: bold;
+    border: white solid 2px;
+}
+
+.my-button2 {
+    grid-area: button2;
+    background-color: rgb(13, 0, 255);
+    color: white;
+    font-weight: bold;
+    border: white solid 2px;
+}
+
+.my-button3 {
+    grid-area: button3;
+    background-color: rgb(255, 208, 0);
+    color: white;
+    font-weight: bold;
+    border: white solid 2px;
+}
+
+.my-button:hover {
+    color: white;
+    background-color: #0062ff;
+    border: white solid;
+}
+
+#timer {
+    width: 80%;
+    height: 15px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+#timerBar {
+    width: 100%;
+    height: 100%;
+    background-color: #16a34a;
+    transition: width 1s linear;
+}
+
+.correct {
+    background-color: #16a34a !important;
+    color: white !important;
+    border: 2px solid white !important;
+}
+
+.incorrect {
+    background-color: rgb(220, 38, 38) !important;
+    color: white !important;
+    border: 2px solid white !important;
+}
