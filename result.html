@@ -17,7 +17,17 @@
         let nickname = localStorage.getItem("nickname");
         let points = localStorage.getItem("points");
         let correctAnswersPoints = localStorage.getItem("correctAnswers")
-        $("#window").append("<p>Brawo "+nickname+"! Zdobyłeś "+points+" pkt. <br> Liczba poprawnych odpowiedzi wynosi: "+correctAnswersPoints);
+        let wrongAnswers = JSON.parse(localStorage.getItem("wrongAnswers")) || [];
+        $("#result").append("<p>Brawo "+nickname+"! Zdobyłeś "+points+" pkt. <br> Liczba poprawnych odpowiedzi wynosi: "+correctAnswersPoints);
+        for (let i = 0; i < wrongAnswers.length; i++) {
+            $("#wrongAnswers").append(`
+                <div class="wrong-question">
+                    <h6>${wrongAnswers[i].question}</h6>
+                    <p style="color:red;">Twoja odpowiedź: ${wrongAnswers[i].userAnswer}</p>
+                    <p style=color:green;>Poprawna odpowiedź: ${wrongAnswers[i].correctAnswer}</p>
+                </div>
+            `);
+        }
     })
 </script>
 <body>
@@ -42,7 +52,10 @@
     <div id="Container">
         <div id="window">
             <h2>WYNIK</h2>
-
+            <div id="result"></div>
+            <div id="wrongAnswers">
+                <h5>Odpowiedziałeś źle na następujące pytania</h5>
+            </div>
         </div>
     </div>
 </body>

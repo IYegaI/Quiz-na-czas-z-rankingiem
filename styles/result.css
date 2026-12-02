@@ -28,3 +28,11 @@ body {
     margin: 10% 20% 0 20%;
     padding: 10%;
 }
+
+#wrongAnswers {
+    background-color: white;
+    color: black;
+    margin-top: 5%;
+    padding: 5px;
+    border-radius: 5px;
+}

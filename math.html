@@ -228,6 +228,7 @@
         let timeLeft = 15;
         let timer;
         let correctAnswersPoints = 0;
+        let wrongAnswers = [];
 
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
@@ -270,6 +271,7 @@
             } else {
                 localStorage.setItem("points", points);
                 localStorage.setItem("correctAnswers", correctAnswersPoints);
+                localStorage.setItem("wrongAnswers", JSON.stringify(wrongAnswers));
                 window.location.href = "result.html";
             }
             }, 2000);
@@ -284,7 +286,14 @@
             if (answer === correctAnswer) {
                 points += 10 + timeLeft;
                 correctAnswersPoints++;
+            } else {
+                wrongAnswers.push({
+                    question: drawnQuestions[currentQuestion].question,
+                    correctAnswer: drawnQuestions[currentQuestion].answers[correctAnswer],
+                    userAnswer: drawnQuestions[currentQuestion].answers[answer]
+                });
             }
+
             $("#answers button").each(function() {
                 if (Number($(this).val()) === correctAnswer) {
                     $(this).addClass("correct");
@@ -318,13 +327,11 @@
     <div id="Container">
         <div id="window">
             <div id="question">
-
             </div>
             <div id="timer">
                 <div id="timerBar"></div>
             </div>
             <div id="answers">
-
             </div>
             <div id="questionNumber"></div>
         </div>

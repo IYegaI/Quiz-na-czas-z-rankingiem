@@ -14,6 +14,9 @@
 </head>
 <script>
     $(function() {
+        $("form").on("submit", function(event) {
+            event.preventDefault();
+        });
        $(".my-button").click(function() {
         let nickname = $("#nickname").val().trim();
             if (nickname.length == 0) {
