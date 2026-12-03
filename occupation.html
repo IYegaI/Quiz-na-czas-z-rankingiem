@@ -19,7 +19,7 @@
         const questions = [
             {
                 question: "Który znacznik HTML służy do utworzenia hiperłącza?",
-                answers: ["<link>", "<a>", "<href>", "<url>"],
+                answers: ["link", "a", "href", "url"],
                 correct: 1
             },
             {
@@ -59,12 +59,12 @@
             },
             {
                 question: "Który element HTML służy do grupowania pól formularza?",
-                answers: ["<group>", "<fieldset>", "<formgroup>", "<section>"],
+                answers: ["group", "fieldset", "formgroup", "section"],
                 correct: 1
             },
             {
                 question: "Który znacznik HTML służy do dołączenia zewnętrznego arkusza CSS?",
-                answers: ["<style>", "<css>", "<link>", "<script>"],
+                answers: ["style", "css", "link", "script"],
                 correct: 2
             },
             {
@@ -260,7 +260,7 @@
         let correctAnswersPoints = 0;
         let wrongAnswers = [];
         let nickname = localStorage.getItem("nickname");
-
+        //obsługa wyświetlania pytania
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
             $("#answers").empty();
@@ -270,7 +270,7 @@
             $("#questionNumber").text((currentQuestion+1) + "/10");
             startTimer();
         }
-
+        //obsługa timera
         function startTimer() {
             clearInterval(timer);
             timeLeft = 15;
@@ -294,6 +294,8 @@
         function stopTimer() {
             clearInterval(timer);
         }
+        //
+        //Obsługa następnego pytania oraz zapisywania zmiennych do localStorage
         function nextQuestion() {
             setTimeout(function() {
             currentQuestion++;
@@ -318,6 +320,7 @@
         displayQuestion();
         $("#answers").on("click", "button", function() {
             stopTimer();
+            //Obsługa odpowiedzi
             $("#answers button").prop("disabled", true);
             let answer = Number($(this).val());
             let correctAnswer = drawnQuestions[currentQuestion].correct;
@@ -365,11 +368,13 @@
     <div id="Container">
         <div id="window">
             <div id="question">
+                <!--Tu się wyświetla pytanie-->
             </div>
             <div id="timer">
                 <div id="timerBar"></div>
             </div>
             <div id="answers">
+                <!--Tu się wyświetlają odpowiedzi-->
             </div>
             <div id="questionNumber"></div>
         </div>

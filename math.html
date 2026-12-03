@@ -230,7 +230,7 @@
         let correctAnswersPoints = 0;
         let wrongAnswers = [];
         let nickname = localStorage.getItem("nickname");
-
+        //obsługa wyświetlania pytania
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
             $("#answers").empty();
@@ -240,7 +240,7 @@
             $("#questionNumber").text((currentQuestion+1) + "/10");
             startTimer();
         }
-
+        //obsługa timera
         function startTimer() {
             clearInterval(timer);
             timeLeft = 15;
@@ -264,6 +264,8 @@
         function stopTimer() {
             clearInterval(timer);
         }
+        //
+        //Obsługa następnego pytania oraz zapisywania zmiennych do localStorage
         function nextQuestion() {
             setTimeout(function() {
             currentQuestion++;
@@ -287,6 +289,7 @@
         }
 
         displayQuestion();
+        //Obsługa odpowiedzi
         $("#answers").on("click", "button", function() {
             stopTimer();
             $("#answers button").prop("disabled", true);
@@ -336,11 +339,13 @@
     <div id="Container">
         <div id="window">
             <div id="question">
+                <!--Tu się wyświetla pytanie-->
             </div>
             <div id="timer">
                 <div id="timerBar"></div>
             </div>
             <div id="answers">
+                <!--Tu się wyświetlają odpowiedzi-->
             </div>
             <div id="questionNumber"></div>
         </div>

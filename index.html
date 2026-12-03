@@ -14,6 +14,7 @@
 </head>
 <script>
     $(function() {
+        //obsługa przycisku i formularza
         $("form").on("submit", function(event) {
             event.preventDefault();
         });
@@ -28,7 +29,8 @@
                 window.location.href = "topic.html";
             }
         });
-
+        //
+        //pobieranie tabeli 5 najlepszych graczy
         let results = JSON.parse(localStorage.getItem("quizResults")) || [];
         results.sort(function(a, b) {
             return b.points - a.points;
@@ -42,6 +44,7 @@
             element.text(result.nick + " - " + result.points + " pkt (" + result.topic + ")");
             ranking.append(element);
         }
+        //
     })
 </script>
 <body>
