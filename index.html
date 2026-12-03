@@ -20,12 +20,28 @@
        $(".my-button").click(function() {
         let nickname = $("#nickname").val().trim();
             if (nickname.length == 0) {
-                $("#warning").html('<div class="alert alert-warning" role="alert">Pole imię nie może być puste!</div>');
-            } else {
-                window.location.href = "topic.html";
+                $("#warning").html('<div class="alert alert-warning" role="alert">Pole nickname nie może być puste!</div>');
+            }else if(nickname.length <=3){
+                $("#warning").html('<div class="alert alert-warning" role="alert">Nickname powinien być dłuższy!</div>');
+            }else {
                 localStorage.setItem("nickname", nickname);
+                window.location.href = "topic.html";
             }
         });
+
+        let results = JSON.parse(localStorage.getItem("quizResults")) || [];
+        results.sort(function(a, b) {
+            return b.points - a.points;
+        });
+
+        let ranking = $("ol");
+        ranking.empty();
+        for (let i = 0; i < results.length && i < 5; i++) {
+            let result = results[i];
+            let element = $("<li>");
+            element.text(result.nick + " - " + result.points + " pkt (" + result.topic + ")");
+            ranking.append(element);
+        }
     })
 </script>
 <body>

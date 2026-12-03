@@ -24,7 +24,7 @@
             },
             {
                 question: "Który znacznik HTML służy do wstawienia obrazu?",
-                answers: ["<picture>", "<image>", "<img>", "<src>"],
+                answers: ["picture", "image", "img", "src"],
                 correct: 2
             },
             {
@@ -34,12 +34,12 @@
             },
             {
                 question: "Który znacznik HTML służy do utworzenia listy uporządkowanej?",
-                answers: ["<ul>", "<li>", "<ol>", "<dl>"],
+                answers: ["ul", "li", "ol", "dl"],
                 correct: 2
             },
             {
                 question: "Który znacznik służy do utworzenia komórki nagłówkowej tabeli?",
-                answers: ["<td>", "<tr>", "<th>", "<thead>"],
+                answers: ["td", "tr", "th", "thead"],
                 correct: 2
             },
             {
@@ -259,6 +259,7 @@
         let timer;
         let correctAnswersPoints = 0;
         let wrongAnswers = [];
+        let nickname = localStorage.getItem("nickname");
 
         function displayQuestion() {
             $("#question").text(drawnQuestions[currentQuestion].question);
@@ -302,6 +303,13 @@
                 localStorage.setItem("points", points);
                 localStorage.setItem("correctAnswers", correctAnswersPoints);
                 localStorage.setItem("wrongAnswers", JSON.stringify(wrongAnswers));
+                let results = JSON.parse(localStorage.getItem("quizResults")) || [];
+                results.push({
+                    nick: nickname,
+                    topic: "zawodowy",
+                    points: points
+                });
+                localStorage.setItem("quizResults", JSON.stringify(results));
                 window.location.href = "result.html";
             }
             }, 2000);

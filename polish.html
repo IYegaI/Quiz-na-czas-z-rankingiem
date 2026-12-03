@@ -284,6 +284,7 @@
             let timer;
             let correctAnswersPoints = 0;
             let wrongAnswers = [];
+            let nickname = localStorage.getItem('nickname');
 
             function displayQuestion() {
                 $("#question").text(drawnQuestions[currentQuestion].question);
@@ -327,6 +328,14 @@
                     localStorage.setItem("points", points);
                     localStorage.setItem("correctAnswers", correctAnswersPoints);
                     localStorage.setItem("wrongAnswers", JSON.stringify(wrongAnswers));
+                    
+                    let results = JSON.parse(localStorage.getItem("quizResults")) || [];
+                    results.push({
+                        nick: nickname,
+                        topic: "polski",
+                        points: points
+                    });
+                    localStorage.setItem("quizResults", JSON.stringify(results));
                     window.location.href = "result.html";
                 }
                 }, 2000);
