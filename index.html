@@ -14,35 +14,29 @@
 </head>
 <script>
     $(function() {
+        let results = JSON.parse(localStorage.getItem("quizResults")) || [];
         //obsługa przycisku i formularza
-        $("form").on("submit", function(event) {
-            event.preventDefault();
+        $("form").on("submit", function(e) {
+            e.preventDefault();
         });
-        //sprawdzenie długości nickname'a
        $(".my-button").click(function() {
+        //sprawdzenie dlugosci i czy nickname nie istnieje przypadkiem juz w tabeli
         let nickname = $("#nickname").val().trim();
             if (nickname.length == 0) {
                 $("#warning").html('<div class="alert alert-warning" role="alert">Pole nickname nie może być puste!</div>');
             }else if(nickname.length <=3){
                 $("#warning").html('<div class="alert alert-warning" role="alert">Nickname powinien być dłuższy!</div>');
-            }else {
-                localStorage.setItem("nickname", nickname);
-                window.location.href = "topic.html";
-            }
-            //sprawdzenie czy ten nickname nie znajduje sie przypadkiem juz w tablicy
-            let results = JSON.parse(localStorage.getItem("quizResults")) || [];
-            if( results.some(function(result){
-                return result.nick == nickname;
+            }else if(results.some(function(result){
+                return result.nick === nickname;
             })){
-                $("#warning").html('<div class="alert alert-warning" role="alert">Ten nickname już zajęty:(')
-            } else {
+                $("#warning").html('<div class="alert alert-warning">Ten nickname jest już zajęty!</div>');
+            }else {
                 localStorage.setItem("nickname", nickname);
                 window.location.href = "topic.html";
             }
         });
         //
         //pobieranie i sortowanie tabeli 5 najlepszych graczy
-        let results = JSON.parse(localStorage.getItem("quizResults")) || [];
         results.sort(function(a, b) {
             return b.points - a.points;
         });
