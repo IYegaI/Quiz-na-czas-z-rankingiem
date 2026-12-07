@@ -18,6 +18,7 @@
         $("form").on("submit", function(event) {
             event.preventDefault();
         });
+        //sprawdzenie długości nickname'a
        $(".my-button").click(function() {
         let nickname = $("#nickname").val().trim();
             if (nickname.length == 0) {
@@ -28,9 +29,19 @@
                 localStorage.setItem("nickname", nickname);
                 window.location.href = "topic.html";
             }
+            //sprawdzenie czy ten nickname nie znajduje sie przypadkiem juz w tablicy
+            let results = JSON.parse(localStorage.getItem("quizResults")) || [];
+            if( results.some(function(result){
+                return result.nick == nickname;
+            })){
+                $("#warning").html('<div class="alert alert-warning" role="alert">Ten nickname już zajęty:(')
+            } else {
+                localStorage.setItem("nickname", nickname);
+                window.location.href = "topic.html";
+            }
         });
         //
-        //pobieranie tabeli 5 najlepszych graczy
+        //pobieranie i sortowanie tabeli 5 najlepszych graczy
         let results = JSON.parse(localStorage.getItem("quizResults")) || [];
         results.sort(function(a, b) {
             return b.points - a.points;
